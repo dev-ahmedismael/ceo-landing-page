@@ -1,14 +1,16 @@
 import { createStore } from "zustand";
 import { persist } from "zustand/middleware";
 import { createUserSlice, CreateUserSlice } from "./slices/createUserSlice";
+import { createWebsiteSlice, CreateWebsiteSlice } from "./slices/createWebsiteSlice";
 
-export type BoundStore = CreateUserSlice;
+export type BoundStore = CreateUserSlice & CreateWebsiteSlice;
 
 export const initializeStore = () => {
   return createStore<BoundStore>()(
     persist(
       (...a) => ({
         ...createUserSlice(...a),
+        ...createWebsiteSlice(...a),
       }),
       {
         name: "ceo-app-storage",
@@ -21,3 +23,4 @@ export const initializeStore = () => {
     ),
   );
 };
+

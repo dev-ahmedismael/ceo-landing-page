@@ -1,9 +1,9 @@
 {
-  "name": "ceo-dashboard-frontend",
+  "name": "ceo-landing-page-fronend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3000",
+    "dev": "next dev -p 3003",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -33,6 +33,7 @@
     "react-hook-form": "^7.82.0",
     "react-icons": "^5.7.0",
     "react-intersection-observer": "^10.1.0",
+    "react-loader-spinner": "^8.0.2",
     "react-quill-new": "^3.8.3",
     "shadcn": "^4.13.0",
     "sonner": "^2.0.7",

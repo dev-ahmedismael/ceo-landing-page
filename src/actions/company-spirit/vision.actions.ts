@@ -16,9 +16,13 @@ export type VisionResource = {
 import { getErrorMessage } from "@/lib/utils";
 import { ActionResponse } from "@/actions/common/common.actions";
 
-export async function getVision(): Promise<ActionResponse<ApiResponse<VisionResource>>> {
+export async function getVision(tenantId?: string): Promise<ActionResponse<ApiResponse<VisionResource>>> {
   try {
-    const res = await api.get<ApiResponse<VisionResource>>("/workspace/visions");
+    const headers: Record<string, string> = {};
+    if (tenantId) {
+      headers["X-Tenant"] = tenantId;
+    }
+    const res = await api.get<ApiResponse<VisionResource>>("/workspace/visions", { headers });
     return { success: true, data: res.data };
   } catch (error) {
     return { success: false, error: getErrorMessage(error) };

@@ -6,10 +6,8 @@ import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
 import { Cairo } from "next/font/google";
 import { cookies } from "next/headers";
-import Sidebar from "@/components/layout/Sidebar";
 import Navbar from "@/components/layout/Navbar";
-import Tabbar from "@/components/layout/Tabbar";
-import GlobalBreadcrumb from "@/components/layout/GlobalBreadcrumb";
+import Footer from "@/components/layout/Footer";
 import Providers from "@/providers/Providers";
 import { TextDirection } from "@base-ui/react";
 import { getMessages } from "next-intl/server";
@@ -57,17 +55,10 @@ export default async function Layout({ children, params }: Props) {
     >
       <body>
         <Providers themeScriptProps={themeScriptProps} savedTheme={savedTheme} locale={locale} direction={direction} messages={messages} >
-          <div className="flex min-h-screen">
-            <div className="w-16 h-screen shrink-0 fixed top-0 inset-s-0">
-              <Sidebar />
-            </div>
-
-            <div className="flex-1 ms-16 flex flex-col min-h-screen">
-              <Navbar />
-              <Tabbar />
-              <GlobalBreadcrumb />
-              <main className="flex-1 p-5">{children}</main>
-            </div>
+          <div className="flex flex-col min-h-screen">
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
           </div>
         </Providers>
       </body>

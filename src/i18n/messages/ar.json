@@ -271,7 +271,16 @@
   },
   "common": {
     "preview": "معاينة",
-    "confirm_delete_title": "تأكيد الحذف"
+    "confirm_delete_title": "تأكيد الحذف",
+    "profile": "الملف الشخصي",
+    "logout": "تسجيل الخروج",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "preferences": "التفضيلات",
+    "account": "الحساب",
+    "download_app": "تحميل التطبيق",
+    "coming_soon": "قريباً",
+    "all_rights_reserved": "جميع الحقوق محفوظة."
   },
   "alignment": {
     "left": "يسار",
@@ -468,5 +477,12 @@
   "status": {
     "active": "نشط",
     "draft": "مسودة"
+  },
+  "plans": {
+    "month": "/ شهرياً",
+    "free": "مجاني",
+    "get_started": "ابدأ الآن",
+    "choose_plan": "اختر الخطة",
+    "description": "اختر الخطة المثالية لعمليات شركتك وانطلق نحو آفاق جديدة من النمو."
   }
 }

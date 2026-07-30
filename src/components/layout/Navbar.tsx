@@ -1,35 +1,39 @@
 "use client";
 
+import React from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Menu, X, LogOut, User as UserIcon } from "lucide-react";
 import LanguageSwitch from "../common/LanguageSwitch";
 import ThemeSwitch from "../common/ThemeSwitch";
-import { useLocale, useTranslations } from "next-intl";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "../ui/input-group";
-import { Navigation, Search } from "lucide-react";
 import NotificationsButton from "../common/NotificationsButton";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { usePathname, useRouter } from "@/i18n/navigation";
-import { routes } from "@/app/routes";
-import DynamicIcon from "../common/DynamicIcon";
+import { Button } from "../ui/button";
 import { getAuthenticatedUser, logout } from "@/actions/workspace/user.actions";
 import { useAppStore } from "@/providers/StoreProvider";
-import React from "react";
-import { isAxiosError } from "axios";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function Navbar() {
   const t = useTranslations();
-  const pathname = usePathname();
-  const locale = useLocale()
-  const router = useRouter();
-  const [isSearchOpen, setIsSearchOpen] = React.useState(false);
-  const isRtl = locale === "ar";
+  const locale = useLocale();
 
   const setUserStore = useAppStore((state) => state.setUser);
+  const clearUserStore = useAppStore((state) => state.clearUser);
   const user = useAppStore((state) => state.user);
+  const settings = useAppStore((state) => state.settings);
+
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+
+  const setting = settings?.[0];
+  const logoUrl = setting?.logo_url;
+  const siteTitle = setting?.title?.[locale] || setting?.title?.["en"] || "CEO App";
 
   React.useEffect(() => {
     const fetchUser = async () => {
@@ -37,102 +41,203 @@ export default function Navbar() {
       if (result.success) {
         setUserStore(result.data);
       } else {
-        await logout();
-        window.location.href = `${process.env.NEXT_PUBLIC_AUTH_URL}/${locale}/login` as string;
+        clearUserStore();
       }
     };
 
     fetchUser();
-  }, [setUserStore]);
+  }, [setUserStore, clearUserStore]);
 
-  const activeService = () => {
-    return routes.find((route) => {
-      return route.path.replace(/^\/+|\/+$/g, "") === pathname.split("/")[1];
-    });
+  const handleLogout = async () => {
+    await logout();
+    clearUserStore();
+    window.location.href = `${process.env.NEXT_PUBLIC_AUTH_URL}`;
   };
 
-  const currentService = activeService();
   const userFallback = user?.first_name
     ? user.first_name.slice(0, 1).toUpperCase() +
-    " " +
     (user.last_name?.slice(0, 1).toUpperCase() || "")
     : "US";
 
+  const dashboardUrl = process.env.NEXT_PUBLIC_DASHBOARD_URL;
+  const authUrl = process.env.NEXT_PUBLIC_AUTH_URL;
+
   return (
-    <div className="flex justify-between items-center p-3 border-b">
-      <div className="flex items-center gap-2">
-        {currentService?.icon && (
-          <DynamicIcon name={currentService.icon} size={20} />
-        )}
-        {currentService?.title && t(currentService.title)}
-      </div>
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="flex h-16 items-center justify-between px-4 md:px-8">
+        {/* Start: Logo and Site Name */}
+        <a href={`/${locale}`} className="flex items-center gap-2">
+          {logoUrl ? (
+            <img
+              src={logoUrl}
+              alt={siteTitle}
+              className="h-8 w-8 object-contain rounded"
+            />
+          ) : (
+            <div className="h-8 w-8 rounded bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm">
+              C
+            </div>
+          )}
+          <span className="font-bold text-lg tracking-tight hidden sm:block">
+            {siteTitle}
+          </span>
+        </a>
 
-      <div dir={isRtl ? "rtl" : "ltr"}>
-        <InputGroup>
-          <InputGroupInput
-            placeholder={t("attributes.navigate_to", { defaultValue: "Navigate to..." })}
-            className="w-100 cursor-pointer"
-            readOnly
-            onClick={() => setIsSearchOpen(true)}
-          />
-          <InputGroupAddon align="inline-end">
-            <Navigation className="cursor-pointer" onClick={() => setIsSearchOpen(true)} />
-          </InputGroupAddon>
-        </InputGroup>
-      </div>
+        {/* End: Navigation Actions */}
+        <div className="flex items-center gap-4">
+          {/* Notifications stays visible on all screens */}
+          <NotificationsButton />
 
-      <div className="flex gap-5 items-center">
-        <LanguageSwitch />
-        <ThemeSwitch />
-        <NotificationsButton />
+          {/* Desktop Actions */}
+          <div className="hidden md:flex items-center gap-4">
+            <LanguageSwitch />
+            <ThemeSwitch />
 
-        {!user ? (
-          <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />
-        ) : (
-          <Avatar>
-            {user?.avatar && (
-              <AvatarImage
-                src={user.avatar}
-                alt={user.first_name || "User Avatar"}
-                className="aspect-square h-8 w-8"
-              />
+            {user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger className="cursor-pointer outline-none">
+                  <Avatar className="h-9 w-9 border transition hover:opacity-90">
+                    {user?.avatar && (
+                      <AvatarImage
+                        src={user.avatar}
+                        alt={user.first_name || "User Avatar"}
+                      />
+                    )}
+                    <AvatarFallback className="bg-muted text-xs">
+                      {userFallback}
+                    </AvatarFallback>
+                  </Avatar>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel className="font-normal">
+                      <div className="flex flex-col space-y-1">
+                        <p className="text-sm font-medium leading-none">
+                          {user.first_name} {user.last_name}
+                        </p>
+                        <p className="text-xs leading-none text-muted-foreground">
+                          {user.email}
+                        </p>
+                      </div>
+                    </DropdownMenuLabel>
+                  </DropdownMenuGroup>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem className="cursor-pointer">
+                    <a href={`${dashboardUrl}/${locale}/profile`} className="flex w-full items-center gap-2">
+                      <UserIcon className="h-4 w-4" />
+                      <span>{t("common.profile") || "Profile"}</span>
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    onClick={handleLogout}
+                    className="cursor-pointer text-destructive focus:text-destructive flex items-center gap-2"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>{t("common.logout") || "Logout"}</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Button variant="ghost">
+                  <a href={`${authUrl}/${locale}/login`}>
+                    {t("common.login") || "Login"}
+                  </a>
+                </Button>
+                <Button>
+                  <a href={`${authUrl}/${locale}/register`}>
+                    {t("common.register") || "Register"}
+                  </a>
+                </Button>
+              </div>
             )}
-            <AvatarFallback className="bg-muted text-xs">
-              {user?.first_name ? userFallback : "US"}
-            </AvatarFallback>
-          </Avatar>
-        )}
+          </div>
+
+          {/* Mobile Menu Toggle Button */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle Menu"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </Button>
+        </div>
       </div>
 
-      <Dialog open={isSearchOpen} onOpenChange={setIsSearchOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader className={isRtl ? "text-right" : "text-left"}>
-            <DialogTitle>{t("attributes.navigate_to", { defaultValue: "Navigate to..." })}</DialogTitle>
-          </DialogHeader>
-          <div className="grid grid-cols-1 gap-2 py-4">
-            {routes.map((route) => (
-              <button
-                key={route.path}
-                onClick={() => {
-                  router.push(route.path);
-                  setIsSearchOpen(false);
-                }}
-                className="flex items-center gap-3 w-full p-3 rounded-lg border bg-card hover:bg-accent hover:text-accent-foreground rtl:text-right ltr:text-left transition-all text-sm font-medium cursor-pointer"
-                dir={isRtl ? "rtl" : "ltr"}
-              >
-                {route.icon && (
-                  <div className="text-muted-foreground group-hover:text-foreground">
-                    <DynamicIcon name={route.icon} size={18} />
-                  </div>
-                )}
-                <span className="flex-1 text-foreground">
-                  {t(route.title)}
-                </span>
-              </button>
-            ))}
+      {/* Mobile Drawer/Dropdown Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-b bg-background px-4 py-4 space-y-4 shadow-lg animate-in slide-in-from-top-2 duration-200">
+          <div className="flex items-center justify-between py-2 border-b">
+            <span className="text-sm font-medium text-muted-foreground">
+              {t("common.preferences") || "Preferences"}
+            </span>
+            <div className="flex gap-2">
+              <LanguageSwitch />
+              <ThemeSwitch />
+            </div>
           </div>
-        </DialogContent>
-      </Dialog>
-    </div>
+
+          {user ? (
+            <div className="space-y-3">
+              <div className="flex items-center gap-3 px-1">
+                <Avatar className="h-10 w-10 border">
+                  {user?.avatar && (
+                    <AvatarImage
+                      src={user.avatar}
+                      alt={user.first_name || "User Avatar"}
+                    />
+                  )}
+                  <AvatarFallback className="bg-muted text-sm">
+                    {userFallback}
+                  </AvatarFallback>
+                </Avatar>
+                <div>
+                  <p className="text-sm font-medium">
+                    {user.first_name} {user.last_name}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{user.email}</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2 pt-2">
+                <Button variant="outline" className="w-full justify-start gap-2">
+                  <a href={`${dashboardUrl}/${locale}/profile`} className="flex w-full items-center gap-2">
+                    <UserIcon className="h-4 w-4" />
+                    <span>{t("common.profile") || "Profile"}</span>
+                  </a>
+                </Button>
+                <Button
+                  variant="destructive"
+                  onClick={handleLogout}
+                  className="w-full justify-start gap-2"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>{t("common.logout") || "Logout"}</span>
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2 pt-2">
+              <Button variant="outline" className="w-full">
+                <a href={`${authUrl}/${locale}/login`} className="w-full text-center">
+                  {t("common.login") || "Login"}
+                </a>
+              </Button>
+              <Button className="w-full">
+                <a href={`${authUrl}/${locale}/register`} className="w-full text-center">
+                  {t("common.register") || "Register"}
+                </a>
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
+    </header>
   );
 }

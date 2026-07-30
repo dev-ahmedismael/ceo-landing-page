@@ -196,7 +196,16 @@
   },
   "common": {
     "preview": "Preview",
-    "confirm_delete_title": "Confirm Delete"
+    "confirm_delete_title": "Confirm Delete",
+    "profile": "Profile",
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register",
+    "preferences": "Preferences",
+    "account": "Account",
+    "download_app": "Download App",
+    "coming_soon": "Coming soon",
+    "all_rights_reserved": "All rights reserved."
   },
   "alignment": {
     "left": "Left",
@@ -251,5 +260,12 @@
   "status": {
     "active": "Active",
     "draft": "Draft"
+  },
+  "plans": {
+    "month": "/ month",
+    "free": "Free",
+    "get_started": "Get Started",
+    "choose_plan": "Choose Plan",
+    "description": "Choose the perfect plan for your business operations and grow scale-ready."
   }
 }
