@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Menu, X, LogOut, User as UserIcon } from "lucide-react";
+import { Menu, X, LogOut, User as UserIcon, LayoutDashboard } from "lucide-react";
 import LanguageSwitch from "../common/LanguageSwitch";
 import ThemeSwitch from "../common/ThemeSwitch";
 import NotificationsButton from "../common/NotificationsButton";
@@ -92,6 +92,15 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-4">
             <LanguageSwitch />
             <ThemeSwitch />
+
+            {user && Array.isArray(user.tenants) && user.tenants.length > 0 && (
+              <Button variant="outline" size="sm">
+                <a href={`${dashboardUrl}/${locale}`} className="flex items-center gap-2">
+                  <LayoutDashboard className="h-4 w-4" />
+                  <span>{locale === "ar" ? "لوحة التحكم" : "Control Panel"}</span>
+                </a>
+              </Button>
+            )}
 
             {user ? (
               <DropdownMenu>
@@ -206,6 +215,14 @@ export default function Navbar() {
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2 pt-2">
+                {user && Array.isArray(user.tenants) && user.tenants.length > 0 && (
+                  <Button variant="outline" className="w-full justify-start gap-2 col-span-2">
+                    <a href={`${dashboardUrl}/${locale}`} className="flex w-full items-center gap-2">
+                      <LayoutDashboard className="h-4 w-4" />
+                      <span>{locale === "ar" ? "لوحة التحكم" : "Control Panel"}</span>
+                    </a>
+                  </Button>
+                )}
                 <Button variant="outline" className="w-full justify-start gap-2">
                   <a href={`${dashboardUrl}/${locale}/profile`} className="flex w-full items-center gap-2">
                     <UserIcon className="h-4 w-4" />

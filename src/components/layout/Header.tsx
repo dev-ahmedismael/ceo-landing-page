@@ -3,6 +3,7 @@
 import React from "react";
 import { useLocale } from "next-intl";
 import { useAppStore } from "@/providers/StoreProvider";
+import Image from "next/image";
 
 export default function Header() {
     const locale = useLocale();
@@ -16,13 +17,13 @@ export default function Header() {
         return null;
     }
 
-    const title = typeof content?.title === "string" 
-      ? content.title 
-      : (content?.title?.[locale] || content?.title?.["en"] || "");
+    const title = typeof content?.title === "string"
+        ? content.title
+        : (content?.title?.[locale] || content?.title?.["en"] || "");
 
-    const description = typeof content?.description === "string" 
-      ? content.description 
-      : (content?.description?.[locale] || content?.description?.["en"] || "");
+    const description = typeof content?.description === "string"
+        ? content.description
+        : (content?.description?.[locale] || content?.description?.["en"] || "");
 
     const imageUrl = content?.image;
 
@@ -32,11 +33,13 @@ export default function Header() {
 
                 {/* Image above the text, centered */}
                 {imageUrl && (
-                    <div className="w-full max-w-2xl  ">
-                        <img
+                    <div className="w-full max-w-2xl flex justify-center items-center ">
+                        <Image
                             src={imageUrl}
                             alt={title}
-                            className="w-full h-64 sm:h-80 md:h-96 object-fill"
+                            width={500}
+                            height={500}
+                            className="w-auto h-64 object-fill"
                         />
                     </div>
                 )}

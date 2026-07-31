@@ -43,7 +43,7 @@ export default function Plans() {
 
   if (plans.length === 0) return null;
 
-  const authUrl = process.env.NEXT_PUBLIC_AUTH_URL;
+  const subscriptionUrl = process.env.NEXT_PUBLIC_SUBSCRIPTIONS_URL || "http://localhost:3002";
 
   const getCurrencySymbol = (currency: any) => {
     if (typeof currency === "object" && currency?.symbol) {
@@ -156,7 +156,7 @@ export default function Plans() {
 
                 {/* CTA Button */}
                 <Button className="w-full rounded-2xl py-6 font-semibold" variant={isFeatured ? "default" : "outline"}>
-                  <a href={`${authUrl}/${locale}/register?plan=${plan.slug}`} className="w-full text-center">
+                  <a href={`${subscriptionUrl}/${locale}?plan=${plan.slug}`} className="w-full text-center">
                     {plan.is_free ? (t("plans.get_started") || "Get Started") : (t("plans.choose_plan") || "Choose Plan")}
                   </a>
                 </Button>

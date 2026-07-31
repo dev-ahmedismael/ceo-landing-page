@@ -22,7 +22,7 @@ export default function CustomPage() {
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
         <h1 className="text-4xl font-extrabold tracking-tight">404</h1>
         <p className="mt-2 text-lg text-muted-foreground">Page not found</p>
-        <Link 
+        <Link
           href={`/${locale}`}
           className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
         >
@@ -38,8 +38,8 @@ export default function CustomPage() {
 
   return (
     <article className="min-h-[80vh] bg-background py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto space-y-8">
-        
+      <div className="px-5 space-y-8">
+
         {/* Navigation Breadcrumb */}
         <div className="border-b pb-4 flex items-center justify-between">
           <Link
@@ -61,7 +61,7 @@ export default function CustomPage() {
         {/* Localized WYSIWYG Description HTML */}
         {description ? (
           <div
-            className="prose dark:prose-invert max-w-none text-base sm:text-lg text-foreground/80 leading-relaxed space-y-6"
+            className="prose dark:prose-invert no-scrollbar   text-base sm:text-lg text-foreground/80 leading-relaxed space-y-6 break-words overflow-x-auto"
             dangerouslySetInnerHTML={{ __html: description }}
           />
         ) : (

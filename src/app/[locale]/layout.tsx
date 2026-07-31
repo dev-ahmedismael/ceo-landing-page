@@ -55,9 +55,9 @@ export default async function Layout({ children, params }: Props) {
     >
       <body>
         <Providers themeScriptProps={themeScriptProps} savedTheme={savedTheme} locale={locale} direction={direction} messages={messages} >
-          <div className="flex flex-col min-h-screen">
+          <div className="flex flex-col min-h-screen w-full overflow-x-hidden">
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 w-full overflow-x-hidden">{children}</main>
             <Footer />
           </div>
         </Providers>
