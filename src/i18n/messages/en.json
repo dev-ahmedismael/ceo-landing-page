@@ -205,7 +205,51 @@
     "account": "Account",
     "download_app": "Download App",
     "coming_soon": "Coming soon",
-    "all_rights_reserved": "All rights reserved."
+    "all_rights_reserved": "All rights reserved.",
+    "no_image": "No image"
+  },
+  "shop": {
+    "products": "Products",
+    "view_all_products": "View all products",
+    "no_products": "No products available.",
+    "add_to_cart": "Add to cart",
+    "decrease_quantity": "Decrease quantity",
+    "increase_quantity": "Increase quantity",
+    "cart": "Cart",
+    "cart_empty": "Your cart is empty",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "street": "Street",
+    "building_number": "Building Number",
+    "district": "District",
+    "city": "City",
+    "postal_code": "Postal Code",
+    "order_placed": "Order placed successfully",
+    "order_number": "Order number",
+    "cod_notice": "Pay in cash when your order is delivered.",
+    "back_home": "Back to home",
+    "place_order_cod": "Place order (Cash on Delivery)",
+    "order_summary": "Order summary"
+  },
+  "vacancies": {
+    "vacancies": "Vacancies",
+    "no_vacancies": "No vacancies available.",
+    "apply": "Apply",
+    "apply_by": "Apply by",
+    "resume": "Resume (PDF)",
+    "resume_hint": "PDF only, up to 5MB.",
+    "submit_application": "Submit application",
+    "application_submitted": "Application submitted successfully",
+    "my_applications": "My applications",
+    "no_applications": "You haven't applied to any vacancies yet.",
+    "status": {
+      "pending": "Pending",
+      "waiting": "Waiting",
+      "on_hold": "On hold",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
+    }
   },
   "alignment": {
     "left": "Left",

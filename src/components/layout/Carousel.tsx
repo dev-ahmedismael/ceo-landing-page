@@ -27,13 +27,15 @@ export default function Carousel({ section }: CarouselProps) {
 
   if (!content) return null;
 
-  const title = typeof content.title === "string"
-    ? content.title
-    : (content.title?.[locale] || content.title?.["en"] || "");
+  const title =
+    typeof content.title === "string"
+      ? content.title
+      : content.title?.[locale] || content.title?.["en"] || "";
 
-  const description = typeof content.description === "string"
-    ? content.description
-    : (content.description?.[locale] || content.description?.["en"] || "");
+  const description =
+    typeof content.description === "string"
+      ? content.description
+      : content.description?.[locale] || content.description?.["en"] || "";
 
   const items: CarouselSlide[] = content.items || [];
 
@@ -75,7 +77,10 @@ export default function Carousel({ section }: CarouselProps) {
         {/* Carousel Slider */}
         {items.length > 0 && (
           <div className="px-12 relative max-w-6xl mx-auto">
-            <UiCarousel opts={{ align: "start", loop: true }} className="w-full">
+            <UiCarousel
+              opts={{ align: "start", loop: true }}
+              className="w-full"
+            >
               <CarouselContent>
                 {items.map((item, idx) => (
                   <CarouselItem key={idx} className={getBasisClass()}>
@@ -86,7 +91,7 @@ export default function Carousel({ section }: CarouselProps) {
                             <Image
                               src={item.image}
                               alt={item.caption || `Slide ${idx + 1}`}
-                              className="w-full h-full object-cover"
+                              className="w-full h-full object-contain"
                               width={600}
                               height={400}
                             />

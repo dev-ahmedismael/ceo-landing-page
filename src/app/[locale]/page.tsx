@@ -6,6 +6,7 @@ import Section from "@/components/layout/Section";
 import Carousel from "@/components/layout/Carousel";
 import Vision from "@/components/layout/Vision";
 import Plans from "@/components/layout/Plans";
+import Products from "@/components/layout/Products";
 
 export default function Page() {
   const sections = useAppStore((state) => state.sections);
@@ -48,6 +49,11 @@ export default function Page() {
         // Render Plans component
         if (section.type === "plans") {
           return <Plans key={section.id} />;
+        }
+
+        // Render Products component
+        if (section.type === "products") {
+          return <Products key={section.id} section={section} />;
         }
 
         // Render other sections as placeholders for now

@@ -280,7 +280,51 @@
     "account": "الحساب",
     "download_app": "تحميل التطبيق",
     "coming_soon": "قريباً",
-    "all_rights_reserved": "جميع الحقوق محفوظة."
+    "all_rights_reserved": "جميع الحقوق محفوظة.",
+    "no_image": "لا توجد صورة"
+  },
+  "shop": {
+    "products": "المنتجات",
+    "view_all_products": "عرض جميع المنتجات",
+    "no_products": "لا توجد منتجات متاحة.",
+    "add_to_cart": "أضف إلى السلة",
+    "decrease_quantity": "إنقاص الكمية",
+    "increase_quantity": "زيادة الكمية",
+    "cart": "السلة",
+    "cart_empty": "سلتك فارغة",
+    "remove": "إزالة",
+    "subtotal": "الإجمالي الفرعي",
+    "checkout": "إتمام الشراء",
+    "street": "الشارع",
+    "building_number": "رقم المبنى",
+    "district": "الحي",
+    "city": "المدينة",
+    "postal_code": "الرمز البريدي",
+    "order_placed": "تم تقديم الطلب بنجاح",
+    "order_number": "رقم الطلب",
+    "cod_notice": "ادفع نقداً عند استلام طلبك.",
+    "back_home": "العودة للرئيسية",
+    "place_order_cod": "تقديم الطلب (الدفع عند الاستلام)",
+    "order_summary": "ملخص الطلب"
+  },
+  "vacancies": {
+    "vacancies": "الوظائف الشاغرة",
+    "no_vacancies": "لا توجد وظائف شاغرة متاحة.",
+    "apply": "تقديم طلب",
+    "apply_by": "التقديم قبل",
+    "resume": "السيرة الذاتية (PDF)",
+    "resume_hint": "ملف PDF فقط، بحد أقصى 5 ميجابايت.",
+    "submit_application": "إرسال الطلب",
+    "application_submitted": "تم إرسال الطلب بنجاح",
+    "my_applications": "طلباتي",
+    "no_applications": "لم تتقدم لأي وظيفة شاغرة بعد.",
+    "status": {
+      "pending": "قيد الانتظار",
+      "waiting": "قيد المراجعة",
+      "on_hold": "مؤجل",
+      "accepted": "مقبول",
+      "rejected": "مرفوض"
+    }
   },
   "alignment": {
     "left": "يسار",
