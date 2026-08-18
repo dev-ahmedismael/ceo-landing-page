@@ -11,14 +11,19 @@ export type GoalResource = {
     title_localized: string;
     description_localized: string;
     media_url?: string;
+    end_date?: string | null;
 };
 
 import { getErrorMessage } from "@/lib/utils";
 import { ActionResponse } from "@/actions/common/common.actions";
 
-export async function getGoals(): Promise<ActionResponse<ApiResponse<GoalResource[]>>> {
+export async function getGoals(tenantId?: string): Promise<ActionResponse<ApiResponse<GoalResource[]>>> {
     try {
-        const res = await api.get<ApiResponse<GoalResource[]>>("/workspace/goals");
+        const headers: Record<string, string> = {};
+        if (tenantId) {
+            headers["X-Tenant"] = tenantId;
+        }
+        const res = await api.get<ApiResponse<GoalResource[]>>("/workspace/goals", { headers });
         return { success: true, data: res.data };
     } catch (error) {
         return { success: false, error: getErrorMessage(error) };

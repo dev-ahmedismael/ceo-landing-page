@@ -2,10 +2,10 @@ import { StateCreator } from "zustand";
 
 export interface CartItem {
   item_id: number;
-  sku: string;
+  sku: string | null;
   name: string;
   image: string | null;
-  unit_price: number;
+  unit_price: number | null;
   quantity: number;
 }
 

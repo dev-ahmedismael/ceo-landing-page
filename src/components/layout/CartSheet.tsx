@@ -4,6 +4,7 @@ import React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { useAppStore } from "@/providers/StoreProvider";
+import { formatCurrency } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -25,7 +26,7 @@ export default function CartSheet() {
 
   const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = cart.reduce(
-    (sum, item) => sum + item.unit_price * item.quantity,
+    (sum, item) => sum + (item.unit_price ?? 0) * item.quantity,
     0,
   );
 
@@ -65,10 +66,7 @@ export default function CartSheet() {
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">{item.name}</p>
                 <p className="text-xs text-muted-foreground">
-                  {item.unit_price.toLocaleString(locale, {
-                    style: "currency",
-                    currency: "SAR",
-                  })}
+                  {formatCurrency(item.unit_price, locale)}
                 </p>
                 <div className="flex items-center gap-2 mt-1">
                   <Button
@@ -104,12 +102,7 @@ export default function CartSheet() {
           <SheetFooter>
             <div className="flex items-center justify-between text-sm font-medium">
               <span>{t("shop.subtotal", { defaultValue: "Subtotal" })}</span>
-              <span>
-                {totalPrice.toLocaleString(locale, {
-                  style: "currency",
-                  currency: "SAR",
-                })}
-              </span>
+              <span>{formatCurrency(totalPrice, locale)}</span>
             </div>
             <Button className="w-full">
               <a href={`/${locale}/checkout`} className="w-full text-center">

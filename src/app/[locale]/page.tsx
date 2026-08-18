@@ -4,7 +4,9 @@ import { useAppStore } from "@/providers/StoreProvider";
 import Header from "@/components/layout/Header";
 import Section from "@/components/layout/Section";
 import Carousel from "@/components/layout/Carousel";
+import Features from "@/components/layout/Features";
 import Vision from "@/components/layout/Vision";
+import Goals from "@/components/layout/Goals";
 import Plans from "@/components/layout/Plans";
 import Products from "@/components/layout/Products";
 
@@ -41,9 +43,19 @@ export default function Page() {
           return <Carousel key={section.id} section={section} />;
         }
 
+        // Render Features component
+        if (section.type === "features") {
+          return <Features key={section.id} section={section} />;
+        }
+
         // Render Vision component
         if (section.type === "vision") {
           return <Vision key={section.id} />;
+        }
+
+        // Render Goals component
+        if (section.type === "goals") {
+          return <Goals key={section.id} />;
         }
 
         // Render Plans component

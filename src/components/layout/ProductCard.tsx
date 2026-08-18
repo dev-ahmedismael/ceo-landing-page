@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { Minus, Plus, ShoppingCart } from "lucide-react";
 import { ItemResource } from "@/actions/finance/item.actions";
+import { formatCurrency } from "@/lib/utils";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/providers/StoreProvider";
@@ -22,7 +23,11 @@ export default function ProductCard({ item }: ProductCardProps) {
   const updateCartQuantity = useAppStore((state) => state.updateCartQuantity);
 
   const name =
-    item.name_localized || item.name?.[locale] || item.name?.["en"] || item.sku;
+    item.name_localized ||
+    item.name?.[locale] ||
+    item.name?.["en"] ||
+    item.sku ||
+    "";
 
   const cartEntry = cart.find((c) => c.item_id === item.id);
 
@@ -55,10 +60,7 @@ export default function ProductCard({ item }: ProductCardProps) {
       <CardContent className="space-y-1">
         <p className="line-clamp-2 font-medium text-sm min-h-10">{name}</p>
         <p className="font-semibold text-lg">
-          {item.unit_price.toLocaleString(locale, {
-            style: "currency",
-            currency: "SAR",
-          })}
+          {formatCurrency(item.unit_price, locale)}
         </p>
       </CardContent>
       <CardFooter>

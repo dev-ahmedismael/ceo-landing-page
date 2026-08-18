@@ -25,15 +25,10 @@ const WebsiteInitializer = ({ children }: { children: ReactNode }) => {
     if (typeof window !== "undefined") {
       const urlParams = new URLSearchParams(window.location.search);
       const token = urlParams.get("auth_token");
-      const tenant = urlParams.get("tenant");
 
       let updated = false;
       if (token) {
         Cookies.set("auth_token", token, { path: "/", sameSite: "lax" });
-        updated = true;
-      }
-      if (tenant) {
-        Cookies.set("tenant", tenant, { path: "/", sameSite: "lax" });
         updated = true;
       }
 

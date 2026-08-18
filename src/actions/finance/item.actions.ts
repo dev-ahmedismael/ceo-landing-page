@@ -7,14 +7,14 @@ import { ActionResponse } from "@/actions/common/common.actions";
 export interface ItemResource {
   id: number;
   image: string | null;
-  sku: string;
+  sku: string | null;
   name: Record<string, string>;
   name_localized?: string | null;
   description: Record<string, string>;
   description_localized?: string | null;
-  unit_cost: number;
-  unit_price: number;
-  quantity: number;
+  unit_cost: number | null;
+  unit_price: number | null;
+  quantity: number | null;
   measurement_unit?: string | null;
   created_at?: string;
 }

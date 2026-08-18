@@ -6,6 +6,20 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/**
+ * Format a money amount for display. The API returns null for items that have
+ * no price set yet, so callers must never call toLocaleString directly.
+ */
+export function formatCurrency(
+  value: number | null | undefined,
+  locale: string,
+  currency = "SAR",
+): string {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "—";
+
+  return value.toLocaleString(locale, { style: "currency", currency });
+}
+
 export function getErrorMessage(
   error: unknown,
   defaultMessage = "حدث خطأ غير متوقع",

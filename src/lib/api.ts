@@ -1,6 +1,7 @@
 import "server-only";
 import axios from "axios";
 import { cookies } from "next/headers";
+import { getCurrentDomainTenantId } from "@/lib/tenant";
 
 const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
@@ -17,7 +18,6 @@ api.interceptors.request.use(
 
       const token = cookieStore.get("auth_token")?.value;
       const language = cookieStore.get("NEXT_LOCALE")?.value || "ar";
-      const tenant = cookieStore.get("tenant")?.value;
 
       if (token && config.headers) {
         config.headers.Authorization = `Bearer ${token}`;
@@ -27,8 +27,15 @@ api.interceptors.request.use(
         config.headers["Accept-Language"] = language;
       }
 
-      if (tenant) {
-        config.headers["X-Tenant"] = tenant;
+      // The landing page represents a single tenant per domain, so X-Tenant
+      // must reflect the domain being visited, not the logged-in user's own
+      // tenant/workspace (which could differ from the site's tenant). Skip it
+      // for identity endpoints, where the response must reflect the user's
+      // own tenants, not the domain's.
+      const isIdentityEndpoint = config.url === "/website/website-data" || config.url === "/auth/me";
+      const domainTenantId = !isIdentityEndpoint ? await getCurrentDomainTenantId() : undefined;
+      if (domainTenantId) {
+        config.headers["X-Tenant"] = domainTenantId;
       }
 
       if (config.data instanceof FormData) {

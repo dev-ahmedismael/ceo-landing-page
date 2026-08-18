@@ -6,6 +6,7 @@ import { useAppStore } from "@/providers/StoreProvider";
 import { getVision, VisionResource } from "@/actions/company-spirit/vision.actions";
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
+import CountdownTimer from "./CountdownTimer";
 
 export default function Vision() {
     const locale = useLocale();
@@ -82,6 +83,8 @@ export default function Vision() {
                         dangerouslySetInnerHTML={{ __html: description }}
                     />
                 )}
+
+                {vision.end_date && <CountdownTimer endDate={vision.end_date} />}
 
             </div>
         </section>

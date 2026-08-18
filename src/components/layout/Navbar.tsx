@@ -99,6 +99,14 @@ export default function Navbar() {
   const dashboardUrl = process.env.NEXT_PUBLIC_DASHBOARD_URL;
   const authUrl = process.env.NEXT_PUBLIC_AUTH_URL;
 
+  const CONTROL_PANEL_ROLES = ["owner", "super-admin", "employee"];
+  const hasControlPanelAccess =
+    !!user &&
+    Array.isArray(user.tenants) &&
+    user.tenants.some((tenant) =>
+      CONTROL_PANEL_ROLES.includes(tenant?.pivot?.role)
+    );
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex h-16 items-center justify-between px-4 md:px-8">
@@ -157,7 +165,7 @@ export default function Navbar() {
             <LanguageSwitch />
             <ThemeSwitch />
 
-            {user && Array.isArray(user.tenants) && user.tenants.length > 0 && (
+            {hasControlPanelAccess && (
               <Button variant="outline" size="sm">
                 <a
                   href={`${dashboardUrl}/${locale}`}
@@ -307,24 +315,22 @@ export default function Navbar() {
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2 pt-2">
-                {user &&
-                  Array.isArray(user.tenants) &&
-                  user.tenants.length > 0 && (
-                    <Button
-                      variant="outline"
-                      className="w-full justify-start gap-2 col-span-2"
+                {hasControlPanelAccess && (
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start gap-2 col-span-2"
+                  >
+                    <a
+                      href={`${dashboardUrl}/${locale}`}
+                      className="flex w-full items-center gap-2"
                     >
-                      <a
-                        href={`${dashboardUrl}/${locale}`}
-                        className="flex w-full items-center gap-2"
-                      >
-                        <LayoutDashboard className="h-4 w-4" />
-                        <span>
-                          {locale === "ar" ? "لوحة التحكم" : "Control Panel"}
-                        </span>
-                      </a>
-                    </Button>
-                  )}
+                      <LayoutDashboard className="h-4 w-4" />
+                      <span>
+                        {locale === "ar" ? "لوحة التحكم" : "Control Panel"}
+                      </span>
+                    </a>
+                  </Button>
+                )}
                 <Button
                   variant="outline"
                   className="w-full justify-start gap-2"

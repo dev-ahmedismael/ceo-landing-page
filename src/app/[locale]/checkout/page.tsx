@@ -10,6 +10,7 @@ import { CheckCircle2, ShoppingBag } from "lucide-react";
 import { useAppStore } from "@/providers/StoreProvider";
 import { createOrder } from "@/actions/finance/order.actions";
 import { getAuthenticatedUser } from "@/actions/workspace/user.actions";
+import { formatCurrency } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -51,7 +52,7 @@ export default function CheckoutPage() {
   });
 
   const totalPrice = cart.reduce(
-    (sum, item) => sum + item.unit_price * item.quantity,
+    (sum, item) => sum + (item.unit_price ?? 0) * item.quantity,
     0,
   );
 
@@ -218,21 +219,16 @@ export default function CheckoutPage() {
                   {item.name} <span className="text-muted-foreground">x{item.quantity}</span>
                 </span>
                 <span>
-                  {(item.unit_price * item.quantity).toLocaleString(locale, {
-                    style: "currency",
-                    currency: "SAR",
-                  })}
+                  {formatCurrency(
+                    (item.unit_price ?? 0) * item.quantity,
+                    locale,
+                  )}
                 </span>
               </div>
             ))}
             <div className="border-t pt-3 flex justify-between font-semibold">
               <span>{t("shop.subtotal", { defaultValue: "Subtotal" })}</span>
-              <span>
-                {totalPrice.toLocaleString(locale, {
-                  style: "currency",
-                  currency: "SAR",
-                })}
-              </span>
+              <span>{formatCurrency(totalPrice, locale)}</span>
             </div>
           </div>
         </div>
