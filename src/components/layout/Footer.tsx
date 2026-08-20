@@ -3,7 +3,7 @@
 import React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useAppStore } from "@/providers/StoreProvider";
-import { Smartphone, Play, Apple } from "lucide-react";
+import { Smartphone, Play, Apple, BadgeCheck } from "lucide-react";
 
 export default function Footer() {
     const t = useTranslations();
@@ -11,6 +11,7 @@ export default function Footer() {
 
     const settings = useAppStore((state) => state.settings);
     const pages = useAppStore((state) => state.pages);
+    const isVerified = useAppStore((state) => state.isVerified);
 
     const setting = settings?.[0];
     const logoUrl = setting?.logo_url;
@@ -146,8 +147,14 @@ export default function Footer() {
 
                 </div>
 
-                {/* Footer Bottom copyright */}
-                <div className="mt-12 pt-8 border-t flex flex-col sm:flex-row items-center justify-center gap-4">
+                {/* Footer Bottom: verified badge, then copyright */}
+                <div className="mt-12 pt-8 border-t flex flex-col items-center justify-center gap-2">
+                    {isVerified && (
+                        <span className="flex items-center gap-1.5 text-xs font-medium text-primary">
+                            <BadgeCheck className="h-4 w-4" />
+                            {t("common.verified_badge") || "Verified by CEO APP"}
+                        </span>
+                    )}
                     <p className="text-xs text-muted-foreground text-center">
                         &copy; {new Date().getFullYear()} {siteTitle}. {t("common.all_rights_reserved") || "All rights reserved."}
                     </p>

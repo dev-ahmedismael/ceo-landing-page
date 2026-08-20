@@ -9,6 +9,10 @@ import Vision from "@/components/layout/Vision";
 import Goals from "@/components/layout/Goals";
 import Plans from "@/components/layout/Plans";
 import Products from "@/components/layout/Products";
+import BranchesMap from "@/components/layout/BranchesMap";
+import Team from "@/components/layout/Team";
+import ContactUs from "@/components/layout/ContactUs";
+import Subscribers from "@/components/layout/Subscribers";
 
 export default function Page() {
   const sections = useAppStore((state) => state.sections);
@@ -61,6 +65,26 @@ export default function Page() {
         // Render Plans component
         if (section.type === "plans") {
           return <Plans key={section.id} />;
+        }
+
+        // Render Branches Map component
+        if (section.type === "branches_map") {
+          return <BranchesMap key={section.id} />;
+        }
+
+        // Render Team component
+        if (section.type === "team") {
+          return <Team key={section.id} />;
+        }
+
+        // Render Contact Us component
+        if (section.type === "contact_us") {
+          return <ContactUs key={section.id} />;
+        }
+
+        // Render Subscribers component
+        if (section.type === "subscribers") {
+          return <Subscribers key={section.id} />;
         }
 
         // Render Products component

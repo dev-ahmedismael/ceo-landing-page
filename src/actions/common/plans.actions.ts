@@ -19,6 +19,7 @@ export interface PlanResource {
   slug: string;
   description: string | null;
   price: number;
+  price_before_discount?: number | null;
   currency: string | { code: string; label: string; symbol: string; flag: string };
   is_free: boolean;
   features?: PlanFeature[];

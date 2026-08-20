@@ -57,3 +57,35 @@ export async function logout(): Promise<ActionResponse<void>> {
     return { success: false, error: getErrorMessage(error) };
   }
 }
+export interface TeamMemberResource {
+  id: string;
+  full_name: string;
+  position: string | null;
+  avatar: string | null;
+  is_leader: boolean;
+}
+
+export interface TeamApiResponse {
+  data: TeamMemberResource[];
+  meta: PaginationMeta;
+  message: string;
+}
+
+/**
+ * Public landing-page fetch for the "Our Team" section: every employee plus the
+ * owner / super-admin (flagged with `is_leader`), scoped to the tenant whose
+ * site is being viewed via the X-Tenant header — same shape as
+ * getPublicBranches.
+ */
+export async function getPublicTeam(tenantId?: string): Promise<ActionResponse<TeamApiResponse>> {
+  try {
+    const headers: Record<string, string> = {};
+    if (tenantId) {
+      headers["X-Tenant"] = tenantId;
+    }
+    const response = await api.get<TeamApiResponse>("/workspace/users/team", { headers });
+    return { success: true, data: response.data };
+  } catch (error) {
+    return { success: false, error: getErrorMessage(error) };
+  }
+}

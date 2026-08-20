@@ -9,6 +9,7 @@ export interface CreateWebsiteState {
   sections: SectionResource[];
   settings: WebsiteSettingResource[];
   tenant_id: string | undefined;
+  isVerified: boolean;
   websiteDataLoaded: boolean;
 }
 
@@ -24,6 +25,7 @@ export const createWebsiteSlice: StateCreator<CreateWebsiteSlice> = (set) => ({
   sections: [],
   settings: [],
   tenant_id: undefined,
+  isVerified: false,
   websiteDataLoaded: false,
 
   setWebsiteData: (data: WebsiteData) =>
@@ -32,6 +34,7 @@ export const createWebsiteSlice: StateCreator<CreateWebsiteSlice> = (set) => ({
       sections: data.sections || [],
       settings: data.settings || [],
       tenant_id: data.tenant_id || undefined,
+      isVerified: !!data.is_verified,
       websiteDataLoaded: true,
     }),
 
@@ -41,6 +44,7 @@ export const createWebsiteSlice: StateCreator<CreateWebsiteSlice> = (set) => ({
       sections: [],
       settings: [],
       tenant_id: undefined,
+      isVerified: false,
       websiteDataLoaded: false,
     }),
 });

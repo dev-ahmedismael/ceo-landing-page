@@ -91,3 +91,22 @@ export async function deleteBranch(ids: number[]): Promise<ActionResponse<Branch
         return { success: false, error: getErrorMessage(error) };
     }
 }
+/**
+ * Public landing-page fetch: the unauthenticated branches endpoint, scoped to
+ * the tenant whose site is being viewed via the X-Tenant header (same as the
+ * vision/goals sections). Returns only branches that have coordinates.
+ */
+export async function getPublicBranches(tenantId?: string): Promise<ActionResponse<BranchesApiResponse>> {
+    try {
+        const headers: Record<string, string> = {};
+        if (tenantId) {
+            headers["X-Tenant"] = tenantId;
+        }
+        const response = await api.get<BranchesApiResponse>("/workspace/branches/public", {
+            headers,
+        });
+        return { success: true, data: response.data };
+    } catch (error) {
+        return { success: false, error: getErrorMessage(error) };
+    }
+}

@@ -115,6 +115,12 @@ export default function Plans() {
                       </span>
                     ) : (
                       <>
+                        {plan.price_before_discount != null && plan.price_before_discount > plan.price && (
+                          <span className="text-lg font-semibold text-muted-foreground/70 line-through self-start mt-1">
+                            {getCurrencySymbol(plan.currency)}
+                            {plan.price_before_discount}
+                          </span>
+                        )}
                         <span className="text-2xl font-bold text-foreground/80 self-start mt-1">
                           {getCurrencySymbol(plan.currency)}
                         </span>

@@ -22,10 +22,10 @@
     "tax_number": "رقم السجل الضريبي",
     "is_vat_registered": "هل الشركة مسجلة في ضريبة القيمة المضافة؟",
     "search": "بحث",
-    "title_ar": "العنوان بالعربية",
-    "title_en": "العنوان بالإنجليزية",
-    "description_ar": "الوصف بالعربية",
-    "description_en": "الوصف بالإنجليزية",
+    "title_ar": "العنوان (باللغة العربية)",
+    "title_en": "العنوان (باللغة الإنجليزية)",
+    "description_ar": "الوصف (باللغة العربية)",
+    "description_en": "الوصف (باللغة الإنجليزية)",
     "image": "الصورة",
     "price": "السعر",
     "is_available": "متاح",
@@ -73,18 +73,13 @@
     "title": "العنوان",
     "description": "الوصف",
     "text_alignment": "محاذاة النص",
-    "search": "بحث",
     "navigate_to": "الذهاب إلى...",
     "layout": "التخطيط / ترتيب العناصر",
     "caption": "الشرح / التسمية التوضيحية",
     "slides_per_view_tablet": "عدد الشرائح المعروضة في الشاشة (التابلت)",
     "slides_per_view_desktop": "عدد الشرائح المعروضة في الشاشة (الشاشات الكبيرة)",
     "slug": "الرابط البديل (Slug)",
-    "title_en": "العنوان (باللغة الإنجليزية)",
-    "description_en": "الوصف (باللغة الإنجليزية)",
     "keywords_en": "الكلمات الدلالية (باللغة الإنجليزية)",
-    "title_ar": "العنوان (باللغة العربية)",
-    "description_ar": "الوصف (باللغة العربية)",
     "keywords_ar": "الكلمات الدلالية (باللغة العربية)"
   },
   "validation": {
@@ -268,7 +263,10 @@
     "slide_number": "شريحة {number}",
     "feature_items": "بطاقات الميزات",
     "feature_number": "ميزة {number}",
-    "plans": "الباقات"
+    "plans": "الباقات",
+    "branches_map": "خريطة الفروع",
+    "contact_us": "تواصل معنا",
+    "subscribers": "المشتركون"
   },
   "common": {
     "preview": "معاينة",
@@ -282,6 +280,7 @@
     "download_app": "تحميل التطبيق",
     "coming_soon": "قريباً",
     "all_rights_reserved": "جميع الحقوق محفوظة.",
+    "verified_badge": "تطبيق الرئيس",
     "no_image": "لا توجد صورة"
   },
   "shop": {
@@ -319,6 +318,23 @@
     "application_submitted": "تم إرسال الطلب بنجاح",
     "my_applications": "طلباتي",
     "no_applications": "لم تتقدم لأي وظيفة شاغرة بعد.",
+    "id_number": "رقم الهوية",
+    "address": "العنوان",
+    "nationality": "الجنسية",
+    "date_of_birth": "تاريخ الميلاد",
+    "gender": "الجنس",
+    "marital_status": "الحالة الاجتماعية",
+    "emergency_contact_name": "اسم جهة الاتصال في حالات الطوارئ",
+    "emergency_contact_phone": "رقم جهة الاتصال في حالات الطوارئ",
+    "experience": "الخبرات",
+    "exp_title": "المسمى الوظيفي",
+    "exp_organization": "الجهة",
+    "exp_type": "النوع",
+    "exp_start_date": "تاريخ البداية",
+    "exp_end_date": "تاريخ النهاية",
+    "exp_description": "الوصف",
+    "work": "عمل",
+    "education": "تعليم",
     "status": {
       "pending": "قيد الانتظار",
       "waiting": "قيد المراجعة",
@@ -479,7 +495,8 @@
     "subsidiaries": "الشركات التابعة",
     "buffet_requests": "طلبات البوفيه",
     "create_page": "إنشاء صفحة",
-    "edit_page": "تعديل بيانات الصفحة"
+    "edit_page": "تعديل بيانات الصفحة",
+    "profile": "الملف الشخصي"
   },
   "actions": {
     "loading": "جاري التحميل",
@@ -529,5 +546,36 @@
     "get_started": "ابدأ الآن",
     "choose_plan": "اختر الخطة",
     "description": "اختر الخطة المثالية لعمليات شركتك وانطلق نحو آفاق جديدة من النمو."
+  },
+  "contact": {
+    "title": "تواصل معنا",
+    "description": "لديك سؤال؟ أرسل لنا رسالة وسنعاود التواصل معك.",
+    "name": "الاسم الكامل",
+    "name_placeholder": "اسمك",
+    "email": "البريد الإلكتروني",
+    "email_placeholder": "you@example.com",
+    "phone": "رقم الهاتف (اختياري)",
+    "phone_placeholder": "05xxxxxxxx",
+    "subject": "الموضوع",
+    "subject_placeholder": "ما موضوع رسالتك؟",
+    "message": "الرسالة",
+    "message_placeholder": "اكتب رسالتك...",
+    "send": "إرسال الرسالة",
+    "sending": "جاري الإرسال...",
+    "success": "تم إرسال رسالتك، وسنقوم بالرد قريباً.",
+    "error": "تعذر إرسال رسالتك، يرجى المحاولة مرة أخرى.",
+    "required": "يرجى تعبئة جميع الحقول المطلوبة.",
+    "follow_up": "يمكنك متابعة رسائلك من صفحة حسابك."
+  },
+  "my_tickets": {
+    "title": "رسائلي",
+    "description": "الرسائل التي أرسلتها إلينا والردود التي وصلتك.",
+    "empty": "لم ترسل لنا أي رسالة بعد.",
+    "sent_on": "أُرسلت في",
+    "replies": "الردود",
+    "no_replies": "لا يوجد رد بعد",
+    "open": "مفتوحة",
+    "in_progress": "قيد المعالجة",
+    "solved": "تم حلها"
   }
 }

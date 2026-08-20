@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { PackageOpen } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { getWebsiteItems, ItemResource, PaginationMeta } from "@/actions/finance/item.actions";
@@ -68,9 +69,12 @@ export default function ProductsPage() {
             ))}
           </div>
         ) : items.length === 0 ? (
-          <p className="text-muted-foreground text-center py-16">
-            {t("shop.no_products", { defaultValue: "No products available." })}
-          </p>
+          <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed py-20 text-center">
+            <PackageOpen className="h-10 w-10 text-muted-foreground/60" />
+            <p className="text-muted-foreground">
+              {t("shop.no_products", { defaultValue: "No products available." })}
+            </p>
+          </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {items.map((item) => (

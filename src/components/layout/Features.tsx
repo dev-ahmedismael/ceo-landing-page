@@ -4,15 +4,14 @@ import React from "react";
 import { useLocale } from "next-intl";
 import { SectionResource } from "@/actions/website/customiztion.actions";
 import Image from "next/image";
+import Link from "next/link";
+import { FeatureItem, getFeatureSlug } from "@/lib/features";
+
+export type { FeatureItem };
+export { slugifyFeature, getFeatureSlug } from "@/lib/features";
 
 interface FeaturesProps {
   section: SectionResource;
-}
-
-export interface FeatureItem {
-  title?: string;
-  description?: string;
-  image?: string;
 }
 
 export default function Features({ section }: FeaturesProps) {
@@ -55,10 +54,18 @@ export default function Features({ section }: FeaturesProps) {
 
         {items.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-            {items.map((item, index) => (
-              <div
+            {items.map((item, index) => {
+              const itemSlug = getFeatureSlug(item);
+              const Card = itemSlug ? Link : "div";
+              const cardProps = itemSlug
+                ? { href: `/${locale}/features/${itemSlug}` }
+                : {};
+
+              return (
+              <Card
                 key={index}
-                className="flex flex-col items-center text-center p-6 border rounded-2xl bg-background shadow-xs"
+                {...(cardProps as any)}
+                className={`flex flex-col items-center text-center p-6 border rounded-2xl bg-background shadow-xs${itemSlug ? " transition-shadow hover:shadow-md" : ""}`}
               >
                 {item.image && (
                   <div className="w-16 h-16 rounded-full overflow-hidden mb-4 border bg-muted flex items-center justify-center">
@@ -75,12 +82,13 @@ export default function Features({ section }: FeaturesProps) {
                   <h4 className="font-semibold text-lg mb-2">{item.title}</h4>
                 )}
                 {item.description && (
-                  <p className="text-muted-foreground text-sm leading-relaxed">
+                  <p className="text-muted-foreground text-sm leading-relaxed line-clamp-4">
                     {item.description}
                   </p>
                 )}
-              </div>
-            ))}
+              </Card>
+              );
+            })}
           </div>
         )}
       </div>

@@ -21,10 +21,10 @@
     "commercial_number": "Commercial Registration Number",
     "tax_number": "Tax Identification Number",
     "is_vat_registered": "Is the company registered for VAT?",
-    "title_ar": "Arabic Title",
-    "title_en": "English Title",
-    "description_ar": "Arabic Description",
-    "description_en": "English Description",
+    "title_ar": "Title (Arabic)",
+    "title_en": "Title (English)",
+    "description_ar": "Description (Arabic)",
+    "description_en": "Description (English)",
     "image": "Image",
     "buffet_employees": "Buffet Employees",
     "notes": "Notes",
@@ -51,11 +51,7 @@
     "slides_per_view_tablet": "Slides per screen (Tablet)",
     "slides_per_view_desktop": "Slides per screen (Large Screens)",
     "slug": "Slug",
-    "title_en": "Title (English)",
-    "description_en": "Description (English)",
     "keywords_en": "Keywords (English)",
-    "title_ar": "Title (Arabic)",
-    "description_ar": "Description (Arabic)",
     "keywords_ar": "Keywords (Arabic)"
   },
   "validation": {
@@ -183,7 +179,7 @@
     "services": "Services",
     "features": "Features",
     "carousel": "Carousel",
-    "team": "Team",
+    "team": "Our Team",
     "carousel_title": "Carousel Section",
     "slide": "Slide",
     "edit": "Edit Section",
@@ -193,7 +189,10 @@
     "slide_number": "Slide {number}",
     "feature_items": "Feature Cards",
     "feature_number": "Feature {number}",
-    "plans": "Plans"
+    "plans": "Plans",
+    "branches_map": "Branches Map",
+    "contact_us": "Contact Us",
+    "subscribers": "Subscribers"
   },
   "common": {
     "preview": "Preview",
@@ -207,6 +206,7 @@
     "download_app": "Download App",
     "coming_soon": "Coming soon",
     "all_rights_reserved": "All rights reserved.",
+    "verified_badge": "Verified by CEO APP",
     "no_image": "No image"
   },
   "shop": {
@@ -244,6 +244,23 @@
     "application_submitted": "Application submitted successfully",
     "my_applications": "My applications",
     "no_applications": "You haven't applied to any vacancies yet.",
+    "id_number": "ID Number",
+    "address": "Address",
+    "nationality": "Nationality",
+    "date_of_birth": "Date of Birth",
+    "gender": "Gender",
+    "marital_status": "Marital Status",
+    "emergency_contact_name": "Emergency Contact Name",
+    "emergency_contact_phone": "Emergency Contact Phone",
+    "experience": "Experience",
+    "exp_title": "Title",
+    "exp_organization": "Organization",
+    "exp_type": "Type",
+    "exp_start_date": "Start Date",
+    "exp_end_date": "End Date",
+    "exp_description": "Description",
+    "work": "Work",
+    "education": "Education",
     "status": {
       "pending": "Pending",
       "waiting": "Waiting",
@@ -285,7 +302,8 @@
   "routes": {
     "pages": "Pages",
     "create_page": "Create Page",
-    "edit_page": "Edit Page"
+    "edit_page": "Edit Page",
+    "profile": "Profile"
   },
   "pages": {
     "description": "Manage website pages, configure custom slugs, and publish changes.",
@@ -312,5 +330,36 @@
     "get_started": "Get Started",
     "choose_plan": "Choose Plan",
     "description": "Choose the perfect plan for your business operations and grow scale-ready."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "description": "Have a question? Send us a message and we will get back to you.",
+    "name": "Full name",
+    "name_placeholder": "Your name",
+    "email": "Email",
+    "email_placeholder": "you@example.com",
+    "phone": "Phone (optional)",
+    "phone_placeholder": "05xxxxxxxx",
+    "subject": "Subject",
+    "subject_placeholder": "What is this about?",
+    "message": "Message",
+    "message_placeholder": "Write your message...",
+    "send": "Send message",
+    "sending": "Sending...",
+    "success": "Your message has been sent. We will reply soon.",
+    "error": "Could not send your message. Please try again.",
+    "required": "Please fill in all required fields.",
+    "follow_up": "You can follow up on your messages from your profile."
+  },
+  "my_tickets": {
+    "title": "My messages",
+    "description": "The messages you sent us and the replies you received.",
+    "empty": "You have not sent us any messages yet.",
+    "sent_on": "Sent on",
+    "replies": "Replies",
+    "no_replies": "No reply yet",
+    "open": "Open",
+    "in_progress": "In Progress",
+    "solved": "Solved"
   }
 }

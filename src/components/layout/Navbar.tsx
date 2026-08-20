@@ -16,8 +16,6 @@ import CartSheet from "./CartSheet";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import { getAuthenticatedUser, logout } from "@/actions/workspace/user.actions";
-import { getWebsiteItems } from "@/actions/finance/item.actions";
-import { getWebsiteVacancies } from "@/actions/workspace/vacancy.actions";
 import { useAppStore } from "@/providers/StoreProvider";
 import {
   DropdownMenu,
@@ -29,6 +27,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import Image from "next/image";
+import { Link } from "@/i18n/navigation";
+import type { PageResource } from "@/actions/website/pages.actions";
 
 export default function Navbar() {
   const t = useTranslations();
@@ -38,10 +38,14 @@ export default function Navbar() {
   const clearUserStore = useAppStore((state) => state.clearUser);
   const user = useAppStore((state) => state.user);
   const settings = useAppStore((state) => state.settings);
+  const pages = useAppStore((state) => state.pages);
 
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
-  const [hasProducts, setHasProducts] = React.useState(false);
-  const [hasVacancies, setHasVacancies] = React.useState(false);
+
+  const pageTitle = (page: PageResource) =>
+    page.title?.[locale] ||
+    page.title?.[Object.keys(page.title ?? {})[0]] ||
+    page.slug;
 
   const setting = settings?.[0];
   const logoUrl = setting?.logo_url;
@@ -60,30 +64,6 @@ export default function Navbar() {
 
     fetchUser();
   }, [setUserStore, clearUserStore]);
-
-  React.useEffect(() => {
-    let active = true;
-
-    getWebsiteItems(1, 1).then((result) => {
-      if (active && result.success) {
-        setHasProducts(
-          (result.data.meta?.total ?? result.data.data.length) > 0,
-        );
-      }
-    });
-
-    getWebsiteVacancies(1, 1).then((result) => {
-      if (active && result.success) {
-        setHasVacancies(
-          (result.data.meta?.total ?? result.data.data.length) > 0,
-        );
-      }
-    });
-
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const handleLogout = async () => {
     await logout();
@@ -130,27 +110,30 @@ export default function Navbar() {
               {siteTitle}
             </span>
           </a>
-          <div>
-            {(hasProducts || hasVacancies) && (
-              <nav className="flex items-center gap-4 text-sm font-medium">
-                {hasProducts && (
-                  <a
-                    href={`/${locale}/products`}
-                    className="text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {t("shop.products", { defaultValue: "Products" })}
-                  </a>
-                )}
-                {hasVacancies && (
-                  <a
-                    href={`/${locale}/vacancies`}
-                    className="text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {t("vacancies.vacancies", { defaultValue: "Vacancies" })}
-                  </a>
-                )}
-              </nav>
-            )}
+          <div className="hidden md:block">
+            <nav className="flex items-center gap-4 text-sm font-medium">
+              <a
+                href={`/${locale}/products`}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {t("shop.products", { defaultValue: "Products" })}
+              </a>
+              <a
+                href={`/${locale}/vacancies`}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {t("vacancies.vacancies", { defaultValue: "Vacancies" })}
+              </a>
+              {pages.map((page) => (
+                <a
+                  key={page.id}
+                  href={`/${locale}/${page.slug}`}
+                  className="text-muted-foreground transition-colors hover:text-foreground whitespace-nowrap"
+                >
+                  {pageTitle(page)}
+                </a>
+              ))}
+            </nav>
           </div>
         </div>
 
@@ -209,13 +192,13 @@ export default function Navbar() {
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem className="cursor-pointer">
-                    <a
-                      href={`${dashboardUrl}/${locale}/profile`}
+                    <Link
+                      href="/profile"
                       className="flex w-full items-center gap-2"
                     >
                       <UserIcon className="h-4 w-4" />
                       <span>{t("common.profile") || "Profile"}</span>
-                    </a>
+                    </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
@@ -263,26 +246,29 @@ export default function Navbar() {
       {/* Mobile Drawer/Dropdown Menu */}
       {mobileMenuOpen && (
         <div className="md:hidden border-b bg-background px-4 py-4 space-y-4 shadow-lg animate-in slide-in-from-top-2 duration-200">
-          {(hasProducts || hasVacancies) && (
-            <nav className="flex flex-col gap-1 pb-2 border-b">
-              {hasProducts && (
-                <a
-                  href={`/${locale}/products`}
-                  className="py-2 text-sm font-medium text-foreground"
-                >
-                  {t("shop.products", { defaultValue: "Products" })}
-                </a>
-              )}
-              {hasVacancies && (
-                <a
-                  href={`/${locale}/vacancies`}
-                  className="py-2 text-sm font-medium text-foreground"
-                >
-                  {t("vacancies.vacancies", { defaultValue: "Vacancies" })}
-                </a>
-              )}
-            </nav>
-          )}
+          <nav className="flex flex-col gap-1 pb-2 border-b">
+            <a
+              href={`/${locale}/products`}
+              className="py-2 text-sm font-medium text-foreground"
+            >
+              {t("shop.products", { defaultValue: "Products" })}
+            </a>
+            <a
+              href={`/${locale}/vacancies`}
+              className="py-2 text-sm font-medium text-foreground"
+            >
+              {t("vacancies.vacancies", { defaultValue: "Vacancies" })}
+            </a>
+            {pages.map((page) => (
+              <a
+                key={page.id}
+                href={`/${locale}/${page.slug}`}
+                className="py-2 text-sm font-medium text-foreground"
+              >
+                {pageTitle(page)}
+              </a>
+            ))}
+          </nav>
           <div className="flex items-center justify-between py-2 border-b">
             <span className="text-sm font-medium text-muted-foreground">
               {t("common.preferences") || "Preferences"}
@@ -335,13 +321,13 @@ export default function Navbar() {
                   variant="outline"
                   className="w-full justify-start gap-2"
                 >
-                  <a
-                    href={`${dashboardUrl}/${locale}/profile`}
+                  <Link
+                    href="/profile"
                     className="flex w-full items-center gap-2"
                   >
                     <UserIcon className="h-4 w-4" />
                     <span>{t("common.profile") || "Profile"}</span>
-                  </a>
+                  </Link>
                 </Button>
                 <Button
                   variant="destructive"

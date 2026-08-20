@@ -3,7 +3,7 @@
 import React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { ClipboardList } from "lucide-react";
+import { BriefcaseBusiness, ClipboardList } from "lucide-react";
 import { getWebsiteVacancies, VacancyResource } from "@/actions/workspace/vacancy.actions";
 import { getAuthenticatedUser } from "@/actions/workspace/user.actions";
 import VacancyCard from "@/components/layout/VacancyCard";
@@ -88,9 +88,12 @@ export default function VacanciesPage() {
             ))}
           </div>
         ) : vacancies.length === 0 ? (
-          <p className="text-muted-foreground text-center py-16">
-            {t("vacancies.no_vacancies", { defaultValue: "No vacancies available." })}
-          </p>
+          <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed py-20 text-center">
+            <BriefcaseBusiness className="h-10 w-10 text-muted-foreground/60" />
+            <p className="text-muted-foreground">
+              {t("vacancies.no_vacancies", { defaultValue: "No vacancies available." })}
+            </p>
+          </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {vacancies.map((vacancy) => (

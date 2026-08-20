@@ -14,6 +14,7 @@ export interface WebsiteData {
     sections: SectionResource[];
     settings: WebsiteSettingResource[];
     tenant_id: string | null | undefined;
+    is_verified?: boolean;
 }
 
 export interface WebsiteDataApiResponse {
