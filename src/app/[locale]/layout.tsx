@@ -54,13 +54,13 @@ export default async function Layout({ children, params }: Props) {
       className={`${cairoFont.variable} h-full`}
     >
       <body>
-        <Providers themeScriptProps={themeScriptProps} savedTheme={savedTheme} locale={locale} direction={direction} messages={messages} >
+        {/*<Providers themeScriptProps={themeScriptProps} savedTheme={savedTheme} locale={locale} direction={direction} messages={messages} >*/}
           <div className="flex flex-col min-h-screen w-full overflow-x-hidden">
-            <Navbar />
+            {/*<Navbar />*/}
             <main className="flex-1 w-full overflow-x-hidden">{children}</main>
-            <Footer />
+            {/*<Footer />*/}
           </div>
-        </Providers>
+        {/*</Providers>*/}
       </body>
     </html>
   );
