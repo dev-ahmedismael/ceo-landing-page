@@ -115,10 +115,15 @@ import Subscribers from "@/components/layout/Subscribers";
 // }
 
 export default function page() {
-    return <div className={'min-h-screen w-full flex flex-col justify-center items-center gap-5 text-center'}>
+    return <div className={'min-h-screen flex flex-col justify-center items-center gap-5 text-center'}>
         <img src={'/images/logo.png'} width={40} height={40} className={'rotate-180 w-25 h-auto'}></img>
-        <p>
-            تم إيقاف تطبيق الرئيس لحين سداد مستحقات جميع الموظفين والعاملين بالشركة كاملة والمتوقفة منذ اكثر من أربعة أشهر.
-        </p>
+        <p className={'text-lg'}>            «أعطوا الأجير أجره قبل أن يجف عرقه»</p>
+        <p className={"max-w-lg "}>
+
+            أربع شهور من عرق وتعب الموظفين مش رقم بسيط، دي حقوق وبيوت وأسر مستنية رزقها.
+            واللي بيبني نجاح شركته بتعب الناس، واجبه يحفظ حقهم قبل أي شيء.
+            الفلوس بتتعوض، لكن أكل عيش الناس وحقها ما ينفعش يكون محل للمماطلة.
+            وبناءً عليه… تم وقف البرنامج لحين صرف مستحقات العاملين وإعطائهم حقوقهم كاملة.
+            لأن حق العامل مش مِنّة من حد… ده أجر مقابل تعب وعرق. ونتعهد بتسليم البرنامج بشكل كامل فور دفع المستحقات كاملة، واذا لم يتم دفع المستحقات سنتخذ خطوات تصعيدية جديدة نرجوا ألا نجبر على اتخاذها       </p>
     </div>
 }
